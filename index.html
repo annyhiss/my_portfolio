@@ -1,790 +1,641 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Oluwatosin Rahmon Animashaun — Portfolio</title>
-<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&family=Bebas+Neue&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --ink: #0d0d0d;
-    --cream: #f5f0e8;
-    --gold: #c9a84c;
-    --rust: #b84a2e;
-    --sage: #4a6741;
-    --muted: #8a8070;
-    --accent: #1a3a5c;
-  }
-
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    background: var(--cream);
-    color: var(--ink);
-    font-family: 'DM Sans', sans-serif;
-    overflow-x: hidden;
-    font-size: 18px;
-  }
-
-  /* ── NOISE TEXTURE overlay ── */
-  body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
-    pointer-events: none;
-    z-index: 999;
-    opacity: 0.4;
-  }
-
-  /* ══════════ HERO ══════════ */
-  .hero {
-    min-height: 100vh;
-    display: grid;
-    grid-template-columns: 1fr;
-    position: relative;
-    overflow: hidden;
-  }
-
-  .hero-left {
-    background: var(--accent);
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 100px 140px;
-    position: relative;
-    overflow: hidden;
-  }
-
-  /* Decorative geometric lines */
-  .hero-left::before {
-    content: '';
-    position: absolute;
-    top: -80px; right: -80px;
-    width: 360px; height: 360px;
-    border: 1.5px solid rgba(201,168,76,0.25);
-    border-radius: 50%;
-  }
-  .hero-left::after {
-    content: '';
-    position: absolute;
-    top: -40px; right: -40px;
-    width: 260px; height: 260px;
-    border: 1.5px solid rgba(201,168,76,0.15);
-    border-radius: 50%;
-  }
-
-  .hero-eyebrow {
-    font-family: 'Bebas Neue', sans-serif;
-    letter-spacing: 0.25em;
-    font-size: 1.1rem;
-    color: var(--gold);
-    margin-bottom: 16px;
-  }
-
-  .hero-name {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(3.4rem, 5.5vw, 5.5rem);
-    font-weight: 900;
-    color: #fff;
-    line-height: 1.05;
-    margin-bottom: 24px;
-  }
-
-  .hero-name span { color: var(--gold); }
-
-  .hero-tagline {
-    font-size: 1.15rem;
-    font-weight: 300;
-    color: rgba(255,255,255,0.65);
-    max-width: 700px;
-    line-height: 1.7;
-    margin-bottom: 36px;
-  }
-
-  .hero-contacts {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .hero-contacts a {
-    color: rgba(255,255,255,0.55);
-    text-decoration: none;
-    font-size: 1rem;
-    letter-spacing: 0.04em;
-    transition: color 0.3s;
-  }
-  .hero-contacts a:hover { color: var(--gold); }
-
-  /* ── RIGHT: Art-style photo ── */
-  .hero-right {
-    position: relative;
-    background: var(--cream);
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    padding-bottom: 0;
-    overflow: hidden;
-  }
-
-  .art-frame {
-    position: relative;
-    width: 100%;
-    height: 100%;
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-  }
-
-  /* Large bold geometric shapes behind portrait */
-  .art-bg-circle {
-    position: absolute;
-    width: 420px; height: 420px;
-    border-radius: 50%;
-    background: var(--rust);
-    top: 50%; left: 50%;
-    transform: translate(-50%, -46%);
-    z-index: 1;
-  }
-
-  .art-bg-rect {
-    position: absolute;
-    width: 280px; height: 320px;
-    background: var(--gold);
-    opacity: 0.35;
-    bottom: 0; right: 60px;
-    z-index: 2;
-    clip-path: polygon(0 20%, 100% 0, 100% 100%, 0 100%);
-  }
-
-  .art-bg-lines {
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    overflow: hidden;
-  }
-  .art-bg-lines::before {
-    content: '';
-    position: absolute;
-    width: 1px; height: 100%;
-    background: var(--gold);
-    opacity: 0.2;
-    left: 30%;
-  }
-  .art-bg-lines::after {
-    content: '';
-    position: absolute;
-    width: 100%; height: 1px;
-    background: var(--gold);
-    opacity: 0.2;
-    top: 35%;
-  }
-
-  .portrait-wrapper {
-    position: relative;
-    z-index: 10;
-    width: 340px;
-    height: 420px;
-    overflow: hidden;
-  }
-
-  .portrait-wrapper img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: top center;
-    /* Duotone-like artistic filter */
-    filter: contrast(1.1) saturate(0.7) sepia(0.2);
-    mix-blend-mode: multiply;
-  }
-
-  /* Overlay for artistic effect */
-  .portrait-overlay {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(160deg, rgba(26,58,92,0.3) 0%, rgba(201,168,76,0.15) 100%);
-    z-index: 11;
-    mix-blend-mode: overlay;
-  }
-
-  .portrait-border {
-    position: absolute;
-    top: -12px; left: -12px; right: -12px; bottom: -12px;
-    border: 2px solid var(--gold);
-    z-index: 9;
-    pointer-events: none;
-  }
-
-  .art-label {
-    position: absolute;
-    bottom: 24px; left: -16px;
-    background: var(--ink);
-    color: var(--gold);
-    font-family: 'Bebas Neue', sans-serif;
-    letter-spacing: 0.2em;
-    font-size: 0.95rem;
-    padding: 6px 14px;
-    z-index: 20;
-  }
-
-  /* ══════════ SECTION WRAPPER ══════════ */
-  section {
-    padding: 100px 80px;
-    max-width: 1400px;
-    margin: 0 auto;
-  }
-
-  .section-label {
-    font-family: 'Bebas Neue', sans-serif;
-    letter-spacing: 0.3em;
-    font-size: 1rem;
-    color: var(--rust);
-    margin-bottom: 12px;
-  }
-
-  .section-title {
-    font-family: 'Playfair Display', serif;
-    font-size: clamp(2.4rem, 4vw, 3.6rem);
-    font-weight: 700;
-    line-height: 1.1;
-    margin-bottom: 60px;
-    position: relative;
-  }
-
-  .section-title::after {
-    content: '';
-    position: absolute;
-    bottom: -16px; left: 0;
-    width: 60px; height: 3px;
-    background: var(--gold);
-  }
-
-  /* ══════════ ABOUT ══════════ */
-  .about-section {
-    background: var(--ink);
-    color: var(--cream);
-    padding: 100px 0;
-  }
-
-  .about-inner {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 80px;
-    display: grid;
-    grid-template-columns: 1fr 1.5fr;
-    gap: 80px;
-    align-items: start;
-  }
-
-  .about-section .section-title { color: #fff; }
-  .about-section .section-label { color: var(--gold); }
-
-  .about-text {
-    font-size: 1.15rem;
-    line-height: 1.85;
-    color: rgba(245,240,232,0.75);
-  }
-
-  .stat-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 1px;
-    background: rgba(255,255,255,0.08);
-    margin-top: 48px;
-  }
-
-  .stat-box {
-    background: var(--ink);
-    padding: 32px;
-    text-align: center;
-  }
-
-  .stat-num {
-    font-family: 'Playfair Display', serif;
-    font-size: 2.8rem;
-    font-weight: 900;
-    color: var(--gold);
-    display: block;
-  }
-
-  .stat-desc {
-    font-size: 0.92rem;
-    color: rgba(255,255,255,0.45);
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    margin-top: 6px;
-    display: block;
-  }
-
-  /* ══════════ EXPERIENCE ══════════ */
-  .experience-grid {
-    display: grid;
-    grid-template-columns: 1fr;
-    gap: 0;
-    border-top: 1px solid rgba(0,0,0,0.1);
-  }
-
-  .exp-item {
-    display: grid;
-    grid-template-columns: 200px 1fr auto;
-    gap: 40px;
-    padding: 40px 0;
-    border-bottom: 1px solid rgba(0,0,0,0.08);
-    align-items: start;
-    transition: background 0.3s;
-  }
-
-  .exp-item:hover { background: rgba(201,168,76,0.05); }
-
-  .exp-date {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.05rem;
-    letter-spacing: 0.1em;
-    color: var(--muted);
-    padding-top: 4px;
-  }
-
-  .exp-role {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.5rem;
-    font-weight: 700;
-    margin-bottom: 4px;
-  }
-
-  .exp-company {
-    font-size: 1rem;
-    color: var(--rust);
-    font-weight: 500;
-    letter-spacing: 0.05em;
-    text-transform: uppercase;
-    margin-bottom: 14px;
-  }
-
-  .exp-desc {
-    font-size: 1rem;
-    color: var(--muted);
-    line-height: 1.7;
-  }
-
-  .exp-location {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 0.75rem;
-    letter-spacing: 0.15em;
-    color: var(--muted);
-    white-space: nowrap;
-    padding-top: 6px;
-  }
-
-  /* ══════════ SKILLS ══════════ */
-  .skills-section {
-    background: #f0ebe0;
-    padding: 100px 0;
-  }
-
-  .skills-inner {
-    max-width: 1400px;
-    margin: 0 auto;
-    padding: 0 80px;
-  }
-
-  .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 40px;
-  }
-
-  .skill-card {
-    background: var(--cream);
-    padding: 40px 36px;
-    border-bottom: 3px solid transparent;
-    transition: border-color 0.3s, transform 0.3s;
-  }
-
-  .skill-card:hover {
-    border-color: var(--gold);
-    transform: translateY(-4px);
-  }
-
-  .skill-icon {
-    font-size: 1.6rem;
-    margin-bottom: 16px;
-  }
-
-  .skill-title {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.25rem;
-    font-weight: 700;
-    margin-bottom: 12px;
-  }
-
-  .skill-tags {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 8px;
-    margin-top: 16px;
-  }
-
-  .tag {
-    background: rgba(201,168,76,0.12);
-    color: var(--accent);
-    font-size: 0.88rem;
-    padding: 4px 10px;
-    letter-spacing: 0.04em;
-    border: 1px solid rgba(201,168,76,0.3);
-  }
-
-  /* ══════════ EDUCATION ══════════ */
-  .edu-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 40px;
-  }
-
-  .edu-card {
-    padding: 40px;
-    border: 1px solid rgba(0,0,0,0.1);
-    position: relative;
-    overflow: hidden;
-  }
-
-  .edu-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0;
-    width: 4px; height: 100%;
-    background: var(--accent);
-  }
-
-  .edu-degree {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.3rem;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-
-  .edu-school {
-    font-size: 1rem;
-    color: var(--rust);
-    text-transform: uppercase;
-    letter-spacing: 0.06em;
-    font-weight: 500;
-    margin-bottom: 12px;
-  }
-
-  .edu-dates {
-    font-size: 0.95rem;
-    color: var(--muted);
-    font-family: 'Bebas Neue', sans-serif;
-    letter-spacing: 0.12em;
-  }
-
-  /* ══════════ LANGUAGES ══════════ */
-  .lang-grid {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 24px;
-  }
-
-  .lang-card {
-    text-align: center;
-    padding: 32px 20px;
-    background: var(--accent);
-    color: #fff;
-  }
-
-  .lang-name {
-    font-family: 'Playfair Display', serif;
-    font-size: 1.45rem;
-    font-weight: 700;
-    margin-bottom: 8px;
-  }
-
-  .lang-level {
-    font-family: 'Bebas Neue', sans-serif;
-    font-size: 1.05rem;
-    letter-spacing: 0.15em;
-    color: var(--gold);
-  }
-
-  /* ══════════ FOOTER ══════════ */
-  footer {
-    background: var(--ink);
-    color: rgba(255,255,255,0.4);
-    text-align: center;
-    padding: 40px;
-    font-size: 0.8rem;
-    letter-spacing: 0.08em;
-  }
-
-  footer span { color: var(--gold); }
-
-  /* ══════════ ANIMATIONS ══════════ */
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(30px); }
-    to { opacity: 1; transform: translateY(0); }
-  }
-
-  .hero-left > * { animation: fadeUp 0.8s ease both; }
-  .hero-eyebrow { animation-delay: 0.1s; }
-  .hero-name { animation-delay: 0.25s; }
-  .hero-tagline { animation-delay: 0.4s; }
-  .hero-contacts { animation-delay: 0.55s; }
-
-  .art-frame { animation: fadeUp 1s ease 0.3s both; }
-
-  /* ══════════ RESPONSIVE ══════════ */
-  @media (max-width: 900px) {
-    .hero { grid-template-columns: 1fr; }
-    .hero-right { min-height: 400px; }
-    .about-inner { grid-template-columns: 1fr; padding: 0 32px; }
-    section { padding: 70px 32px; }
-    .exp-item { grid-template-columns: 1fr; gap: 12px; }
-    .skills-grid { grid-template-columns: 1fr 1fr; }
-    .edu-grid { grid-template-columns: 1fr; }
-    .lang-grid { grid-template-columns: 1fr 1fr; }
-  }
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Portfolio of Oluwatosin Rahmon Animashaun — marketing, compliance, payment processing, analytics and web development professional based in Vilnius, Lithuania." />
+  <title>Oluwatosin Rahmon Animashaun | Portfolio</title>
+  <style>
+    :root{
+      --bg:#08111f;
+      --panel:#0f1c2f;
+      --panel-2:#13233a;
+      --text:#f6f8fb;
+      --muted:#a8b3c7;
+      --line:rgba(255,255,255,.1);
+      --accent:#67e8c6;
+      --accent-2:#7aa2ff;
+      --shadow:0 22px 60px rgba(0,0,0,.28);
+      --radius:24px;
+      --max:1180px;
+    }
+
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{
+      margin:0;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(103,232,198,.10), transparent 32%),
+        radial-gradient(circle at top right, rgba(122,162,255,.10), transparent 28%),
+        var(--bg);
+      color:var(--text);
+      line-height:1.65;
+    }
+
+    a{color:inherit;text-decoration:none}
+    img{max-width:100%}
+
+    .container{
+      width:min(var(--max), calc(100% - 40px));
+      margin:auto;
+    }
+
+    nav{
+      position:sticky;
+      top:0;
+      z-index:30;
+      backdrop-filter:blur(18px);
+      background:rgba(8,17,31,.72);
+      border-bottom:1px solid var(--line);
+    }
+
+    .nav-inner{
+      min-height:72px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:24px;
+    }
+
+    .brand{
+      font-weight:800;
+      letter-spacing:.02em;
+      font-size:1.05rem;
+    }
+
+    .brand span{color:var(--accent)}
+
+    .nav-links{
+      display:flex;
+      align-items:center;
+      gap:22px;
+      color:var(--muted);
+      font-size:.92rem;
+    }
+
+    .nav-links a:hover{color:var(--text)}
+
+    .hero{
+      padding:92px 0 70px;
+    }
+
+    .hero-grid{
+      display:grid;
+      grid-template-columns:1.35fr .65fr;
+      gap:52px;
+      align-items:center;
+    }
+
+    .eyebrow{
+      display:inline-flex;
+      align-items:center;
+      gap:10px;
+      padding:8px 13px;
+      border-radius:999px;
+      border:1px solid rgba(103,232,198,.28);
+      color:var(--accent);
+      background:rgba(103,232,198,.06);
+      font-size:.84rem;
+      font-weight:700;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+    }
+
+    h1{
+      margin:22px 0 18px;
+      font-size:clamp(3.1rem, 8vw, 6.5rem);
+      line-height:.94;
+      letter-spacing:-.065em;
+      max-width:900px;
+    }
+
+    .gradient-text{
+      background:linear-gradient(90deg, var(--accent), #b4c5ff);
+      -webkit-background-clip:text;
+      background-clip:text;
+      color:transparent;
+    }
+
+    .hero p{
+      max-width:760px;
+      font-size:1.12rem;
+      color:var(--muted);
+      margin:0;
+    }
+
+    .hero-actions{
+      display:flex;
+      gap:14px;
+      flex-wrap:wrap;
+      margin-top:32px;
+    }
+
+    .btn{
+      display:inline-flex;
+      align-items:center;
+      justify-content:center;
+      min-height:48px;
+      padding:0 20px;
+      border-radius:14px;
+      font-weight:750;
+      border:1px solid var(--line);
+      transition:.2s ease;
+    }
+
+    .btn-primary{
+      color:#071018;
+      background:var(--accent);
+      border-color:transparent;
+    }
+
+    .btn-secondary{
+      background:rgba(255,255,255,.03);
+      color:var(--text);
+    }
+
+    .btn:hover{transform:translateY(-2px)}
+
+    .hero-card{
+      background:linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.02));
+      border:1px solid var(--line);
+      border-radius:30px;
+      padding:26px;
+      box-shadow:var(--shadow);
+    }
+
+    .avatar{
+      aspect-ratio:1/1;
+      border-radius:24px;
+      display:grid;
+      place-items:center;
+      background:
+        radial-gradient(circle at 30% 30%, rgba(103,232,198,.28), transparent 34%),
+        linear-gradient(145deg, #152946, #0a1628);
+      border:1px solid rgba(255,255,255,.08);
+      font-size:clamp(4rem, 11vw, 7rem);
+      font-weight:900;
+      letter-spacing:-.08em;
+    }
+
+    .status{
+      margin-top:18px;
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:12px;
+    }
+
+    .status div{
+      padding:14px;
+      background:rgba(255,255,255,.035);
+      border:1px solid var(--line);
+      border-radius:16px;
+    }
+
+    .status strong{
+      display:block;
+      font-size:.8rem;
+      color:var(--muted);
+      margin-bottom:3px;
+    }
+
+    section{
+      padding:72px 0;
+      border-top:1px solid rgba(255,255,255,.06);
+    }
+
+    .section-head{
+      display:flex;
+      justify-content:space-between;
+      gap:30px;
+      align-items:end;
+      margin-bottom:32px;
+    }
+
+    .section-head h2{
+      margin:0;
+      font-size:clamp(2rem,4vw,3.5rem);
+      letter-spacing:-.045em;
+    }
+
+    .section-head p{
+      margin:0;
+      color:var(--muted);
+      max-width:560px;
+    }
+
+    .skills{
+      display:grid;
+      grid-template-columns:repeat(4,1fr);
+      gap:14px;
+    }
+
+    .skill{
+      min-height:110px;
+      padding:18px;
+      border-radius:18px;
+      background:var(--panel);
+      border:1px solid var(--line);
+      display:flex;
+      align-items:flex-end;
+      font-weight:700;
+    }
+
+    .timeline{
+      position:relative;
+      display:grid;
+      gap:18px;
+    }
+
+    .job{
+      display:grid;
+      grid-template-columns:190px 1fr;
+      gap:28px;
+      padding:24px;
+      border:1px solid var(--line);
+      border-radius:20px;
+      background:linear-gradient(180deg, rgba(255,255,255,.025), rgba(255,255,255,.012));
+    }
+
+    .job-date{
+      color:var(--accent);
+      font-weight:800;
+      font-size:.92rem;
+    }
+
+    .job h3{
+      margin:0 0 3px;
+      font-size:1.22rem;
+    }
+
+    .job .company{
+      color:#c8d3e7;
+      font-weight:650;
+      margin-bottom:10px;
+    }
+
+    .job ul{
+      margin:0;
+      padding-left:20px;
+      color:var(--muted);
+    }
+
+    .two-col{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:18px;
+    }
+
+    .card{
+      padding:24px;
+      border-radius:20px;
+      border:1px solid var(--line);
+      background:var(--panel);
+    }
+
+    .card h3{margin-top:0}
+    .card p{color:var(--muted); margin-bottom:0}
+
+    .edu-item + .edu-item{
+      margin-top:22px;
+      padding-top:22px;
+      border-top:1px solid var(--line);
+    }
+
+    .edu-item strong{
+      display:block;
+      font-size:1.05rem;
+    }
+
+    .edu-item span{
+      color:var(--accent);
+      font-size:.92rem;
+      font-weight:700;
+    }
+
+    .cert{
+      display:flex;
+      justify-content:space-between;
+      gap:20px;
+      padding:16px 0;
+      border-bottom:1px solid var(--line);
+    }
+
+    .cert:last-child{border-bottom:none}
+
+    .tags{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:12px;
+    }
+
+    .tag{
+      padding:8px 11px;
+      border-radius:999px;
+      background:rgba(122,162,255,.10);
+      border:1px solid rgba(122,162,255,.18);
+      color:#cdd8ff;
+      font-size:.88rem;
+    }
+
+    .contact{
+      padding:38px;
+      border-radius:30px;
+      background:
+        radial-gradient(circle at top right, rgba(122,162,255,.16), transparent 35%),
+        radial-gradient(circle at bottom left, rgba(103,232,198,.14), transparent 38%),
+        var(--panel);
+      border:1px solid var(--line);
+      display:grid;
+      grid-template-columns:1.4fr .6fr;
+      gap:30px;
+      align-items:center;
+    }
+
+    .contact h2{
+      margin:0 0 10px;
+      font-size:clamp(2.2rem, 5vw, 4.4rem);
+      letter-spacing:-.05em;
+      line-height:1;
+    }
+
+    .contact p{color:var(--muted); margin:0}
+
+    .contact-links{
+      display:grid;
+      gap:10px;
+    }
+
+    .contact-links a{
+      padding:13px 16px;
+      border-radius:14px;
+      border:1px solid var(--line);
+      background:rgba(255,255,255,.03);
+      overflow-wrap:anywhere;
+    }
+
+    footer{
+      padding:34px 0 46px;
+      color:var(--muted);
+      font-size:.9rem;
+    }
+
+    @media (max-width: 920px){
+      .hero-grid,.contact{grid-template-columns:1fr}
+      .hero-card{max-width:520px}
+      .skills{grid-template-columns:repeat(2,1fr)}
+      .job{grid-template-columns:1fr}
+      .two-col{grid-template-columns:1fr}
+    }
+
+    @media (max-width: 640px){
+      .container{width:min(100% - 24px, var(--max))}
+      .nav-links{display:none}
+      .hero{padding-top:62px}
+      h1{font-size:3.35rem}
+      .skills{grid-template-columns:1fr}
+      .section-head{display:block}
+      .section-head p{margin-top:10px}
+      .job,.card,.contact{padding:20px}
+      .status{grid-template-columns:1fr}
+    }
+  </style>
 </head>
 <body>
 
-<!-- ══ HERO ══ -->
-<div class="hero">
-  <div class="hero-left">
-    <div class="hero-eyebrow">Portfolio · 2026</div>
-    <h1 class="hero-name">Oluwatosin<br><span>Animashaun</span></h1>
-    <p class="hero-tagline">Detail-oriented professional specializing in data operations, KYC/AML compliance, and payment processing across global fintech environments.</p>
-    <div class="hero-contacts">
-      <a href="tel:+37064529760">📞 (+370) 645 29760</a>
-      <a href="/cdn-cgi/l/email-protection#82e3ecebefe3f1eae3f7ecedeef7f5e3f6edf1ebecb5c2e5efe3ebeeace1edef">✉ <span class="__cf_email__" data-cfemail="f796999e9a96849f968299989b8280968398849e99c0b7909a969e9bd994989a">[email&#160;protected]</span></a>
-      <a href="https://www.linkedin.com/in/oluwatosin-a-336651187/" target="_blank">🔗 LinkedIn Profile</a>
-      <a href="#">📍 Vilnius, Lithuania</a>
+<nav>
+  <div class="container nav-inner">
+    <a class="brand" href="#top">ORA<span>.</span></a>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#education">Education</a>
+      <a href="#contact">Contact</a>
     </div>
   </div>
-</div>
-    </div>
-  </div>
-</div>
+</nav>
 
-<!-- ══ ABOUT ══ -->
-<div class="about-section">
-  <div class="about-inner">
-    <div>
-      <div class="section-label">Who I Am</div>
-      <h2 class="section-title">About<br>Me</h2>
-      <div class="stat-grid">
-        <div class="stat-box"><span class="stat-num">5+</span><span class="stat-desc">Years Experience</span></div>
-        <div class="stat-box"><span class="stat-num">4</span><span class="stat-desc">Countries Worked</span></div>
-        <div class="stat-box"><span class="stat-num">MBA</span><span class="stat-desc">Business Graduate</span></div>
-        <div class="stat-box"><span class="stat-num">4</span><span class="stat-desc">Languages</span></div>
-      </div>
-    </div>
-    <div>
-      <p class="about-text">A detail-oriented and tech-savvy professional with strong experience in data entry, customer communication, and administrative support across the finance and tech sectors. Adept at handling confidential information, entering large volumes of data accurately, and maintaining compliance with internal and external regulations.</p>
-      <br>
-      <p class="about-text">Known for exceptional time management, a proactive mindset, and strong organizational skills. With a background spanning fintech compliance (KYC/AML), payment processing, web development, and market research, I bring a versatile and global perspective to every role I take on.</p>
-    </div>
-  </div>
-</div>
-
-<!-- ══ EXPERIENCE ══ -->
-<section>
-  <div class="section-label">Career</div>
-  <h2 class="section-title">Work Experience</h2>
-
-  <div class="experience-grid">
-    <div class="exp-item">
-      <div class="exp-date">Aug – Nov 2025</div>
+<main id="top">
+  <section class="hero">
+    <div class="container hero-grid">
       <div>
-        <div class="exp-role">Payment Processing Specialist</div>
-        <div class="exp-company">Convera</div>
-        <div class="exp-desc">Managed end-to-end payment processing across multiple currencies. Investigated and resolved payment discrepancies by liaising with banks, clients, and internal teams. Supported clients with payment queries and issue resolution.</div>
-      </div>
-      <div class="exp-location">Vilnius, LT</div>
-    </div>
-
-    <div class="exp-item">
-      <div class="exp-date">Sep 2023 – Nov 2024</div>
-      <div>
-        <div class="exp-role">Customer Data Analyst (KYC/AML)</div>
-        <div class="exp-company">ISUN UAB · GlobalPass</div>
-        <div class="exp-desc">Entered and validated large volumes of customer data into compliance systems. Verified customer identities and transactions for AML compliance. Communicated risk alerts to relevant departments and supported data integrity audits.</div>
-      </div>
-      <div class="exp-location">Vilnius, LT</div>
-    </div>
-
-    <div class="exp-item">
-      <div class="exp-date">Feb – Jun 2023</div>
-      <div>
-        <div class="exp-role">Market Research Analyst</div>
-        <div class="exp-company">Aircash</div>
-        <div class="exp-desc">Compiled and entered data from market surveys into research systems. Maintained clean, structured data logs for fintech trend analysis. Prepared detailed reports for internal stakeholders.</div>
-      </div>
-      <div class="exp-location">Croatia</div>
-    </div>
-
-    <div class="exp-item">
-      <div class="exp-date">Jul 2021 – Dec 2022</div>
-      <div>
-        <div class="exp-role">Customer Service Representative</div>
-        <div class="exp-company">Avidela International Services</div>
-        <div class="exp-desc">Provided professional responses to client queries. Managed bookings and client records in database systems. Adjusted customer travel plans and documented preferences precisely.</div>
-      </div>
-      <div class="exp-location">Lagos, NG</div>
-    </div>
-
-    <div class="exp-item">
-      <div class="exp-date">Apr 2019 – Feb 2020</div>
-      <div>
-        <div class="exp-role">Web Developer (Intern)</div>
-        <div class="exp-company">Mykolo-Tech Innovations</div>
-        <div class="exp-desc">Designed, built, and maintained websites using authoring/scripting languages. Supervised social media interaction for the company's digital presence.</div>
-      </div>
-      <div class="exp-location">Lagos, NG</div>
-    </div>
-
-    <div class="exp-item">
-      <div class="exp-date">Jan – Sep 2018</div>
-      <div>
-        <div class="exp-role">Web Developer (Intern)</div>
-        <div class="exp-company">Gokada Rides Limited</div>
-        <div class="exp-desc">Managed administrative tasks and supported operations with driver onboarding. Collaborated with the web development team in building the company's website.</div>
-      </div>
-      <div class="exp-location">Lagos, NG</div>
-    </div>
-  </div>
-</section>
-
-<!-- ══ SKILLS ══ -->
-<div class="skills-section">
-  <div class="skills-inner">
-    <div class="section-label">Competencies</div>
-    <h2 class="section-title">Skills & Expertise</h2>
-    <div class="skills-grid">
-      <div class="skill-card">
-        <div class="skill-icon">📊</div>
-        <div class="skill-title">Data & Analytics</div>
-        <p style="font-size:1rem;color:var(--muted);line-height:1.6;">Large-volume data entry, database management, data manipulation, and quantitative analysis with strong accuracy standards.</p>
-        <div class="skill-tags">
-          <span class="tag">Data Entry</span>
-          <span class="tag">Data Analysis</span>
-          <span class="tag">Excel</span>
-          <span class="tag">Google Drive</span>
+        <div class="eyebrow">Vilnius, Lithuania · Open to European opportunities</div>
+        <h1>Oluwatosin Rahmon <span class="gradient-text">Animashaun</span></h1>
+        <p>
+          Marketing, compliance, payment processing and analytics professional with cross-border experience
+          across Lithuania, Croatia and Nigeria. I combine regulatory precision, commercial thinking,
+          data-driven decision-making and practical web technology skills.
+        </p>
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="mailto:animashaunoluwatosin7@gmail.com">Contact me</a>
+          <a class="btn btn-secondary" href="https://linkedin.com/in/oluwatosin-a-336651187" target="_blank" rel="noreferrer">LinkedIn</a>
         </div>
       </div>
 
-      <div class="skill-card">
-        <div class="skill-icon">🔍</div>
-        <div class="skill-title">Compliance & KYC/AML</div>
-        <p style="font-size:1rem;color:var(--muted);line-height:1.6;">Strong knowledge of applicable AML laws, KYC analysis, identity verification, and risk alert communication.</p>
-        <div class="skill-tags">
-          <span class="tag">KYC Analysis</span>
-          <span class="tag">AML Compliance</span>
-          <span class="tag">Risk Assessment</span>
+      <aside class="hero-card">
+        <div class="avatar">OA</div>
+        <div class="status">
+          <div>
+            <strong>Current role</strong>
+            Advertising Specialist / Idea Consultant
+          </div>
+          <div>
+            <strong>Education</strong>
+            MBA with Distinction · DBA in progress
+          </div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section id="about">
+    <div class="container">
+      <div class="section-head">
+        <h2>Core strengths</h2>
+        <p>A multidisciplinary profile spanning commercial strategy, financial operations, compliance, analytics and technology.</p>
+      </div>
+
+      <div class="skills">
+        <div class="skill">Advertising & Brand Strategy</div>
+        <div class="skill">KYC / AML Compliance</div>
+        <div class="skill">Payment Processing</div>
+        <div class="skill">Market Research & Analysis</div>
+        <div class="skill">Data Analysis & Reporting</div>
+        <div class="skill">Generative AI & Prompt Engineering</div>
+        <div class="skill">HTML / CSS / JavaScript / Python</div>
+        <div class="skill">Salesforce & Microsoft Office</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="experience">
+    <div class="container">
+      <div class="section-head">
+        <h2>Experience</h2>
+        <p>Selected roles demonstrating progression across advertising, compliance, fintech, analytics and digital work.</p>
+      </div>
+
+      <div class="timeline">
+        <article class="job">
+          <div class="job-date">Aug 2026 — Present</div>
+          <div>
+            <h3>Advertising Specialist / Idea Consultant</h3>
+            <div class="company">UAB Bulius · Vilnius, Lithuania</div>
+            <ul>
+              <li>Develop advertising concepts and translate client briefs into actionable creative and marketing strategies.</li>
+              <li>Consult with stakeholders on brand messaging and campaign direction across channels.</li>
+              <li>Coordinate campaign execution and marketing materials against client objectives and timelines.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-date">Aug 2025 — Nov 2025</div>
+          <div>
+            <h3>Compliance Specialist / Payment Processing Specialist</h3>
+            <div class="company">Convera · Vilnius, Lithuania</div>
+            <ul>
+              <li>Managed end-to-end multi-currency payment processing with focus on accuracy, compliance and timely settlement.</li>
+              <li>Investigated discrepancies with banks, clients and internal teams.</li>
+              <li>Resolved payment queries through clear client communication and structured issue handling.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-date">Aug 2023 — Oct 2024</div>
+          <div>
+            <h3>Customer Data Analyst (KYC/AML Analyst)</h3>
+            <div class="company">ISUN UAB (GlobalPass) · Vilnius, Lithuania</div>
+            <ul>
+              <li>Validated high volumes of customer data for accurate and timely compliance processing.</li>
+              <li>Verified identities and transactions for AML compliance and escalated risk alerts.</li>
+              <li>Supported data integrity checks and regular audits.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-date">Feb 2023 — Jun 2023</div>
+          <div>
+            <h3>Market Research Analyst</h3>
+            <div class="company">Aircash · Croatia (Remote)</div>
+            <ul>
+              <li>Compiled structured market survey data for fintech trend analysis.</li>
+              <li>Prepared detailed, accuracy-checked reports for internal stakeholders.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="job">
+          <div class="job-date">2018 — 2022</div>
+          <div>
+            <h3>Earlier Career</h3>
+            <div class="company">Lagos, Nigeria</div>
+            <ul>
+              <li>Customer Service Representative — Avidela International Service Ltd.</li>
+              <li>Web Analyst — Booker Global Services Ltd.</li>
+              <li>Web Developer Intern — Mykolo-Tech Innovations Ltd.</li>
+              <li>Web Developer Intern — Gokada Rides Ltd.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="container">
+      <div class="section-head">
+        <h2>Education & credentials</h2>
+        <p>Business leadership and entrepreneurship backed by practical technology training and professional certification.</p>
+      </div>
+
+      <div class="two-col">
+        <div class="card">
+          <h3>Education</h3>
+
+          <div class="edu-item">
+            <strong>Doctor of Business Administration (DBA) — In Progress</strong>
+            <span>2026 — Present</span>
+            <p>MIVA Open University, Nigeria · Research focus: agribusiness development & food security.</p>
+          </div>
+
+          <div class="edu-item">
+            <strong>Master of Business Administration — With Distinction</strong>
+            <span>Sep 2024 — Dec 2025</span>
+            <p>MIVA Open University, Nigeria · Entrepreneurship & Innovation specialisation.</p>
+          </div>
+
+          <div class="edu-item">
+            <strong>Professional Bachelor in Business Management</strong>
+            <span>2019 — Jun 2023</span>
+            <p>SMK — University of Applied Social Sciences, Vilnius, Lithuania.</p>
+          </div>
+
+          <div class="edu-item">
+            <strong>Front End Web Development Immersive</strong>
+            <span>2016 — 2018</span>
+            <p>Univelcity, Lagos, Nigeria.</p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3>Certifications & languages</h3>
+
+          <div class="cert">
+            <div>
+              <strong>EF SET English Certificate</strong>
+              <p>C1 Advanced · 67/100 · Reading & Listening: C2 Proficient</p>
+            </div>
+            <span>2026</span>
+          </div>
+
+          <div class="cert">
+            <div>
+              <strong>Claude 101 — Anthropic</strong>
+              <p>Certificate of Completion</p>
+            </div>
+            <span>Certified</span>
+          </div>
+
+          <h3 style="margin-top:28px">Languages</h3>
+          <div class="tags">
+            <span class="tag">Yoruba · Native</span>
+            <span class="tag">English · Native / C1</span>
+            <span class="tag">German · A1–A2</span>
+            <span class="tag">Lithuanian · A1–A2</span>
+          </div>
         </div>
       </div>
+    </div>
+  </section>
 
-      <div class="skill-card">
-        <div class="skill-icon">💳</div>
-        <div class="skill-title">Payment Processing</div>
-        <p style="font-size:1rem;color:var(--muted);line-height:1.6;">End-to-end payment lifecycle management, multi-currency settlements, discrepancy resolution, and client support.</p>
-        <div class="skill-tags">
-          <span class="tag">Multi-currency</span>
-          <span class="tag">Settlements</span>
-          <span class="tag">Salesforce</span>
+  <section id="contact">
+    <div class="container">
+      <div class="contact">
+        <div>
+          <h2>Let’s build something useful.</h2>
+          <p>
+            Available for opportunities where marketing, compliance, payments, analysis,
+            operations or digital technology intersect.
+          </p>
         </div>
-      </div>
-
-      <div class="skill-card">
-        <div class="skill-icon">💻</div>
-        <div class="skill-title">Web Development</div>
-        <p style="font-size:1rem;color:var(--muted);line-height:1.6;">Front-end development with hands-on experience building and maintaining websites for real business clients.</p>
-        <div class="skill-tags">
-          <span class="tag">HTML</span>
-          <span class="tag">CSS</span>
-          <span class="tag">JavaScript</span>
-          <span class="tag">Python</span>
-        </div>
-      </div>
-
-      <div class="skill-card">
-        <div class="skill-icon">🤝</div>
-        <div class="skill-title">Customer Service</div>
-        <p style="font-size:1rem;color:var(--muted);line-height:1.6;">Professional client communication, booking management, written correspondence, and conflict resolution.</p>
-        <div class="skill-tags">
-          <span class="tag">Client Relations</span>
-          <span class="tag">Communication</span>
-          <span class="tag">CRM</span>
-        </div>
-      </div>
-
-      <div class="skill-card">
-        <div class="skill-icon">🗂️</div>
-        <div class="skill-title">Administrative Support</div>
-        <p style="font-size:1rem;color:var(--muted);line-height:1.6;">Task prioritization, time management, document processing, reporting, and team collaboration in fast-paced environments.</p>
-        <div class="skill-tags">
-          <span class="tag">MS Office</span>
-          <span class="tag">PowerPoint</span>
-          <span class="tag">Word</span>
+        <div class="contact-links">
+          <a href="mailto:animashaunoluwatosin7@gmail.com">animashaunoluwatosin7@gmail.com</a>
+          <a href="tel:+37064529760">+370 645 29760</a>
+          <a href="https://linkedin.com/in/oluwatosin-a-336651187" target="_blank" rel="noreferrer">LinkedIn profile</a>
+          <a href="https://annyhiss.github.io/my_portfolio" target="_blank" rel="noreferrer">Existing portfolio</a>
         </div>
       </div>
     </div>
-  </div>
-</div>
+  </section>
+</main>
 
-<!-- ══ EDUCATION ══ -->
-<section>
-  <div class="section-label">Academic Background</div>
-  <h2 class="section-title">Education</h2>
-  <div class="edu-grid">
-    <div class="edu-card">
-      <div class="edu-degree">Masters of Business Administration (MBA)</div>
-      <div class="edu-school">MIVA Open University</div>
-      <div class="edu-dates">Sep 2024 – Dec 2025 · Lagos, Nigeria</div>
-    </div>
-    <div class="edu-card">
-      <div class="edu-degree">Bachelor in Business Management</div>
-      <div class="edu-school">SMK University of Applied Social Sciences</div>
-      <div class="edu-dates">2019 – Jun 2023 · Vilnius, Lithuania</div>
-    </div>
-    <div class="edu-card">
-      <div class="edu-degree">Front End Web Development Immersive</div>
-      <div class="edu-school">Switch Innovation Institute (Univelcity)</div>
-      <div class="edu-dates">2016 – 2018 · Lagos, Nigeria</div>
-    </div>
-    <div class="edu-card">
-      <div class="edu-degree">German Language Proficiency (A1–B1)</div>
-      <div class="edu-school">Goethe-Institut Lagos</div>
-      <div class="edu-dates">2017 – 2019 · Lagos, Nigeria</div>
-    </div>
-  </div>
-</section>
+<footer>
+  <div class="container">© 2026 Oluwatosin Rahmon Animashaun. Built as a clean, responsive HTML portfolio.</div>
+</footer>
 
-<!-- ══ LANGUAGES ══ -->
-<div class="skills-section">
-  <div class="skills-inner">
-    <div class="section-label">Communication</div>
-    <h2 class="section-title">Languages</h2>
-    <div class="lang-grid">
-      <div class="lang-card">
-        <div class="lang-name">English</div>
-        <div class="lang-level">Native</div>
-      </div>
-      <div class="lang-card">
-        <div class="lang-name">Yoruba</div>
-        <div class="lang-level">Native</div>
-      </div>
-      <div class="lang-card">
-        <div class="lang-name">German</div>
-        <div class="lang-level">A2 – B1</div>
-      </div>
-      <div class="lang-card">
-        <div class="lang-name">Lithuanian</div>
-        <div class="lang-level">A1</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- ══
+</body>
+</html>
